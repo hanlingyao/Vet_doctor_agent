@@ -1,8 +1,11 @@
  # agent/openai_utils.py
 import base64, mimetypes, json, time
-from openai import RateLimitError, APIError, APITimeoutError
+from openai import RateLimitError, APITimeoutError, APIConnectionError, InternalServerError
 
-RETRYABLE_EXCEPTIONS = (RateLimitError, APIError, APITimeoutError, TimeoutError)
+# Only transient/retryable failures. Deliberately excludes APIError subclasses like
+# BadRequestError (400) and AuthenticationError (401) - retrying those just wastes
+# time and hides a real config/request problem.
+RETRYABLE_EXCEPTIONS = (RateLimitError, APITimeoutError, APIConnectionError, InternalServerError, TimeoutError)
 
 def img_to_data_url(path: str) -> str:
     mime = mimetypes.guess_type(path)[0] or "image/jpeg"

@@ -6,8 +6,15 @@ from typing import Dict, Any, Tuple, Optional
 from .openai_utils import call_with_retry, parse_json_loose
 
 try:
-    from groq import RateLimitError as GroqRateLimitError, APIError as GroqAPIError, APITimeoutError as GroqAPITimeoutError
-    GROQ_RETRYABLE_EXCEPTIONS = (GroqRateLimitError, GroqAPIError, GroqAPITimeoutError, TimeoutError)
+    from groq import (
+        RateLimitError as GroqRateLimitError,
+        APITimeoutError as GroqAPITimeoutError,
+        APIConnectionError as GroqAPIConnectionError,
+        InternalServerError as GroqInternalServerError,
+    )
+    # Same rationale as openai_utils.RETRYABLE_EXCEPTIONS: exclude 400/401-style
+    # APIError subclasses so a bad key or malformed request doesn't get retried.
+    GROQ_RETRYABLE_EXCEPTIONS = (GroqRateLimitError, GroqAPITimeoutError, GroqAPIConnectionError, GroqInternalServerError, TimeoutError)
 except ImportError:
     GROQ_RETRYABLE_EXCEPTIONS = (TimeoutError,)
 
@@ -61,6 +68,34 @@ def safety_check(text: str):
         if re.search(p, text, flags=re.IGNORECASE):
             hits.append(p)
     return hits
+
+EMERGENCY_KEYWORDS = [
+    r"\bseizure\b", r"\bseizing\b", r"\bconvulsion\b",
+    r"\bcollapse\b", r"\bcollapsed\b", r"\bunconscious\b", r"\bunresponsive\b",
+    r"\bnot breathing\b", r"\bdifficulty breathing\b", r"\blabored breathing\b",
+    r"\bgasping\b", r"\bchoking\b",
+    r"\buncontrolled bleeding\b", r"\bheavy bleeding\b", r"\bhemorrhag",
+    r"\bblue gums\b", r"\bpale gums\b",
+]
+
+def has_emergency_signals(case_summary: Optional[Dict[str, Any]], text: str = "") -> bool:
+    """Best-effort, keyword-based check for whether a case looks like it may be
+    an emergency. Used as a safety net when the normal triage pipeline fails
+    and we can't rely on the model's own judgment."""
+    case_summary = case_summary or {}
+    red_flags = case_summary.get("notable_red_flags_seen") or []
+    if isinstance(red_flags, list) and len(red_flags) > 0:
+        return True
+
+    haystack_parts = [
+        text or "",
+        " ".join(case_summary.get("suspected_abnormal_signs", []) or []),
+        case_summary.get("behavior_state", "") or "",
+        case_summary.get("breathing_effort", "") or "",
+        case_summary.get("summary_1to2_sentences", "") or "",
+    ]
+    haystack = " ".join(str(p) for p in haystack_parts)
+    return any(re.search(p, haystack, flags=re.IGNORECASE) for p in EMERGENCY_KEYWORDS)
 
 def build_query(case_summary: Dict[str, Any]) -> str:
     signs = ", ".join(case_summary.get("suspected_abnormal_signs", [])[:8])
