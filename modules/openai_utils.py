@@ -1,6 +1,8 @@
  # agent/openai_utils.py
 import base64, mimetypes, json, time
-from openai import RateLimitError, APIError
+from openai import RateLimitError, APIError, APITimeoutError
+
+RETRYABLE_EXCEPTIONS = (RateLimitError, APIError, APITimeoutError, TimeoutError)
 
 def img_to_data_url(path: str) -> str:
     mime = mimetypes.guess_type(path)[0] or "image/jpeg"
@@ -8,15 +10,16 @@ def img_to_data_url(path: str) -> str:
         b64 = base64.b64encode(f.read()).decode("utf-8")
     return f"data:{mime};base64,{b64}"
 
-def call_with_retry(fn, max_retries=3, sleep_sec=2):
+def call_with_retry(fn, max_retries=3, sleep_sec=2, retryable_exceptions=RETRYABLE_EXCEPTIONS):
     last_err = None
     for i in range(max_retries):
         try:
             return fn()
-        except Exception as e:
+        except retryable_exceptions as e:
             last_err = e
             print(f"[call_with_retry] attempt {i+1}/{max_retries} failed: {repr(e)}")
-            time.sleep(sleep_sec)
+            if i < max_retries - 1:
+                time.sleep(sleep_sec)
 
     raise RuntimeError(f"API call failed after retries. Last error: {repr(last_err)}")
 

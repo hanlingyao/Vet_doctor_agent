@@ -1,6 +1,15 @@
  # agent/triage.py
-import json, re
+import json
+import re
 from typing import Dict, Any, Tuple, Optional
+
+from .openai_utils import call_with_retry, parse_json_loose
+
+try:
+    from groq import RateLimitError as GroqRateLimitError, APIError as GroqAPIError, APITimeoutError as GroqAPITimeoutError
+    GROQ_RETRYABLE_EXCEPTIONS = (GroqRateLimitError, GroqAPIError, GroqAPITimeoutError, TimeoutError)
+except ImportError:
+    GROQ_RETRYABLE_EXCEPTIONS = (TimeoutError,)
 
 TRIAGE_SCHEMA = """
 Return JSON ONLY:
@@ -29,7 +38,13 @@ REQUIRED_KEYS = {
 BANNED_PATTERNS = [
     r"\bmg\b", r"\bml\b", r"\btablet\b", r"\bcapsule\b",
     r"\badminister dose\b", r"\bibuprofen\b", r"\bacetaminophen\b",
-    r"\bdiagnosed with\b", r"\bdefinitely has\b"
+    r"\bdiagnosed with\b", r"\bdefinitely has\b",
+    # common veterinary drug names
+    r"\brimadyl\b", r"\bcarprofen\b", r"\bmeloxicam\b", r"\bmetacam\b",
+    r"\bgabapentin\b", r"\btrazodone\b", r"\bmetronidazole\b", r"\btramadol\b",
+    r"\bprednisone\b", r"\bprednisolone\b", r"\bapoquel\b", r"\bcerenia\b",
+    r"\bmaropitant\b", r"\bbenadryl\b", r"\bdiphenhydramine\b",
+    r"\bfamotidine\b", r"\bomeprazole\b", r"\bamoxicillin\b", r"\bcephalexin\b",
 ]
 
 def validate_triage(obj: Dict[str, Any]) -> Tuple[bool, str]:
@@ -79,16 +94,17 @@ EVIDENCE (retrieved):
 {TRIAGE_SCHEMA}
 """
 
-    resp = groq_client.chat.completions.create(
-        model=model,
-        messages=[{"role":"user","content":prompt}],
-        temperature=0.2,
-    )
+    def _call():
+        return groq_client.chat.completions.create(
+            model=model,
+            messages=[{"role":"user","content":prompt}],
+            temperature=0.2,
+        )
+
+    resp = call_with_retry(_call, retryable_exceptions=GROQ_RETRYABLE_EXCEPTIONS)
     raw = resp.choices[0].message.content.strip()
 
-    # loose parse: try to find {...}
-    s, e = raw.find("{"), raw.rfind("}")
-    triage = json.loads(raw[s:e+1]) if (s!=-1 and e!=-1 and e>s) else json.loads(raw)
+    triage = parse_json_loose(raw)
 
     # ensure citations present
     if not triage.get("citations"):
@@ -120,14 +136,16 @@ Schema keys:
 {sorted(list(REQUIRED_KEYS))}
 triage must be one of green/yellow/red.
 """
-    resp = groq_client.chat.completions.create(
-        model=model,
-        messages=[{"role":"user","content":fix_prompt}],
-        temperature=0.0,
-    )
+    def _call():
+        return groq_client.chat.completions.create(
+            model=model,
+            messages=[{"role":"user","content":fix_prompt}],
+            temperature=0.0,
+        )
+
+    resp = call_with_retry(_call, retryable_exceptions=GROQ_RETRYABLE_EXCEPTIONS)
     raw = resp.choices[0].message.content
-    s, e = raw.find("{"), raw.rfind("}")
-    return json.loads(raw[s:e+1]) if (s!=-1 and e!=-1 and e>s) else json.loads(raw)
+    return parse_json_loose(raw)
 
 def safe_triage(case_summary: Dict[str, Any], audio_text: str, retriever, groq_client,
                max_repairs=1, verbose=True):
