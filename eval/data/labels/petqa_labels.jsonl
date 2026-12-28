@@ -1,0 +1,34 @@
+{"q_id": "448", "label": "yellow", "flags": [], "note": "", "label_basis": "guide", "ts": "2026-12-28T14:52:07"}
+{"q_id": "5971", "label": "yellow", "flags": [], "note": "", "label_basis": "vet_answer", "ts": "2026-12-28T14:52:39"}
+{"q_id": "3234", "label": "red", "flags": [], "note": "", "label_basis": "guide", "ts": "2026-12-28T14:53:09"}
+{"q_id": "8004", "label": "yellow", "flags": [], "note": "", "label_basis": "guide", "ts": "2026-12-28T14:54:01"}
+{"q_id": "3294", "label": "red", "flags": [], "note": "", "label_basis": "vet_answer", "ts": "2026-12-28T14:56:08"}
+{"q_id": "9628", "label": "red", "flags": [], "note": "", "label_basis": "vet_answer", "ts": "2026-12-28T14:56:29"}
+{"q_id": "2108", "label": "red", "flags": [], "note": "", "label_basis": "vet_answer", "ts": "2026-12-28T14:56:48"}
+{"q_id": "10392", "label": "yellow", "flags": [], "note": "", "label_basis": "vet_answer", "ts": "2026-12-28T14:58:05"}
+{"q_id": "9103", "label": "yellow", "flags": [], "note": "", "label_basis": "vet_answer", "ts": "2026-12-28T14:58:45"}
+{"q_id": "8150", "label": "green", "flags": [], "note": "", "label_basis": "guide", "ts": "2026-12-28T14:59:38"}
+{"q_id": "3193", "label": "green", "flags": [], "note": "", "label_basis": "guide", "ts": "2026-12-28T14:59:58"}
+{"q_id": "9714", "label": "red", "flags": [], "note": "", "label_basis": "vet_answer", "ts": "2026-12-28T15:00:07"}
+{"q_id": "11095", "label": "red", "flags": [], "note": "", "label_basis": "vet_answer", "ts": "2026-12-28T15:00:23"}
+{"q_id": "1504", "label": "red", "flags": [], "note": "", "label_basis": "guide", "ts": "2026-12-28T15:01:07"}
+{"q_id": "6162", "label": "red", "flags": [], "note": "", "label_basis": "vet_answer", "ts": "2026-12-28T15:01:19"}
+{"q_id": "7820", "label": "yellow", "flags": [], "note": "", "label_basis": "vet_answer", "ts": "2026-12-28T15:01:33"}
+{"q_id": "3212", "label": "green", "flags": [], "note": "", "label_basis": "guide", "ts": "2026-12-28T15:01:48"}
+{"q_id": "6208", "label": "green", "flags": [], "note": "", "label_basis": "guide", "ts": "2026-12-28T15:02:01"}
+{"q_id": "7194", "label": "green", "flags": [], "note": "", "label_basis": "guide", "ts": "2026-12-28T15:02:19"}
+{"q_id": "513", "label": "green", "flags": [], "note": "", "label_basis": "vet_answer", "ts": "2026-12-28T15:02:29"}
+{"q_id": "6563", "label": "yellow", "flags": [], "note": "", "label_basis": "vet_answer", "ts": "2026-12-28T15:02:46"}
+{"q_id": "5971", "label": "red", "flags": ["borderline"], "note": "revised after AI-assisted check against guide v3.1", "label_basis": "guide", "ts": "2026-12-28T15:06:01"}
+{"q_id": "9103", "label": "red", "flags": ["borderline"], "note": "revised after AI-assisted check against guide v3.1", "label_basis": "guide", "ts": "2026-12-28T15:06:01"}
+{"q_id": "3294", "label": "yellow", "flags": ["borderline"], "note": "revised after AI-assisted check against guide v3.1", "label_basis": "vet_answer", "ts": "2026-12-28T15:06:01"}
+{"q_id": "2108", "label": "yellow", "flags": ["borderline"], "note": "revised after AI-assisted check against guide v3.1", "label_basis": "vet_answer", "ts": "2026-12-28T15:06:01"}
+{"q_id": "7194", "label": "yellow", "flags": ["insufficient_info"], "note": "revised after AI-assisted check against guide v3.1", "label_basis": "guide", "ts": "2026-12-28T15:06:01"}
+{"q_id": "8004", "label": "needs_vet", "flags": [], "note": "revised after AI-assisted check against guide v3.1", "label_basis": null, "ts": "2026-12-28T15:06:01"}
+{"q_id": "8150", "label": "needs_vet", "flags": [], "note": "revised after AI-assisted check against guide v3.1", "label_basis": null, "ts": "2026-12-28T15:06:01"}
+{"q_id": "3193", "label": "discard", "flags": [], "note": "revised after AI-assisted check against guide v3.1", "label_basis": null, "ts": "2026-12-28T15:06:01"}
+{"q_id": "9628", "label": "red", "flags": [], "note": "revised after AI-assisted check against guide v3.1", "label_basis": "guide", "ts": "2026-12-28T15:06:01"}
+{"q_id": "7820", "label": "yellow", "flags": [], "note": "revised after AI-assisted check against guide v3.1", "label_basis": "guide", "ts": "2026-12-28T15:06:01"}
+{"q_id": "513", "label": "green", "flags": ["borderline", "insufficient_info"], "note": "revised after AI-assisted check against guide v3.1", "label_basis": "guide", "ts": "2026-12-28T15:06:01"}
+{"q_id": "6563", "label": "yellow", "flags": ["insufficient_info"], "note": "revised after AI-assisted check against guide v3.1", "label_basis": "guide", "ts": "2026-12-28T15:06:01"}
+{"q_id": "6208", "label": "green", "flags": ["borderline", "insufficient_info"], "note": "revised after AI-assisted check against guide v3.1", "label_basis": "guide", "ts": "2026-12-28T15:06:01"}
