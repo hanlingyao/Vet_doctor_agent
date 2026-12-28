@@ -49,13 +49,15 @@ python scripts/build_index.py     # fetch sources and build ./vet_db
 python app.py                     # http://127.0.0.1:7860  (--share for a public link)
 ```
 
-Prefer Colab? Open `vet_doctor.ipynb`.
+Prefer Colab? [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/hanlingyao/Vet_doctor_agent/blob/main/notebooks/colab_launcher.ipynb) — `notebooks/colab_launcher.ipynb` is a thin launcher; all logic lives in `modules/`.
 
 Models, chunking and retrieval depth are configurable via environment variables — see `.env.example`.
 
 ## Evaluation
 
-`evaluation_mcq.ipynb` runs a first-pass evaluation (results in `eval_*.csv`, `evaluation_full_results.png`):
+> **Superseded.** The numbers below come from an early notebook evaluation, kept in `legacy/` for history (`legacy/evaluation_mcq.ipynb`, `legacy/eval_*.csv`, `legacy/evaluation_full_results.png`). It is being replaced by the scripted evaluation in `eval/` (labeling guide, RVC and PetQA data, one-command eval). This section will be rewritten with its results.
+
+First-pass results (legacy):
 
 | Eval | Result |
 |---|---|
@@ -95,8 +97,9 @@ modules/
   openai_utils.py       retry policy, JSON parsing
 scripts/build_index.py  rebuild the vector store
 tests/                  unit tests (offline)
-evaluation_mcq.ipynb    evaluation notebook
-vet_doctor.ipynb        Colab launcher
+eval/                   evaluation: labeling guide, datasets, annotation tool, label extraction
+notebooks/colab_launcher.ipynb   Colab launcher
+legacy/                 early notebook evaluation (superseded)
 ```
 
 ## Evaluation data & licenses
