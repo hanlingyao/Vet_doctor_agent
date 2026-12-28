@@ -15,8 +15,10 @@ PETQA_LABELS = LABELS_DIR / "petqa_labels.jsonl"
 SYNTHETIC_REVIEWS = LABELS_DIR / "synthetic_reviews.jsonl"
 
 LABELS = ("red", "yellow", "green")
-PETQA_CHOICES = LABELS + ("discard",)
-SYNTHETIC_CHOICES = LABELS + ("reject",)
+NEEDS_VET = "needs_vet"  # enough information, but the guide cannot place it; excluded from main metrics
+PETQA_CHOICES = LABELS + (NEEDS_VET, "discard")
+SYNTHETIC_CHOICES = LABELS + (NEEDS_VET, "reject")
+NO_BASIS = ("discard", NEEDS_VET)  # labels that take no label_basis
 LABEL_BASES = ("vet_answer", "guide")
 FLAGS = ("borderline", "insufficient_info", "mt_puppy")
 
@@ -33,7 +35,10 @@ def validate(record: dict, kind: str) -> None:
     if kind == "petqa":
         if label not in PETQA_CHOICES:
             raise LabelError(f"label must be one of {PETQA_CHOICES}")
-        if label != "discard" and record.get("label_basis") not in LABEL_BASES:
+        if label in NO_BASIS:
+            if record.get("label_basis") is not None:
+                raise LabelError(f"{label} takes no label basis")
+        elif record.get("label_basis") not in LABEL_BASES:
             raise LabelError("choose a label basis (vet_answer or guide)")
     elif kind == "synthetic":
         if label not in SYNTHETIC_CHOICES:

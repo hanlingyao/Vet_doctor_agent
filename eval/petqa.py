@@ -21,6 +21,9 @@ DATA = Path(__file__).resolve().parent / "data"
 RAW_EN = DATA / "raw" / "petqa" / "test_translated_en.json"
 CANDIDATES = DATA / "petqa_candidates.jsonl"
 SCREENING = DATA / "petqa_screening.jsonl"
+PILOT = DATA / "petqa_pilot.jsonl"  # random trial-labeling subset, shown first in the tool
+PILOT_SIZE = 20
+PILOT_SEED = 20261229
 
 SEED = 20261228
 TYPE_DIAGNOSIS, TYPE_TREATMENT, TYPE_BASIC, TYPE_OTHER = "진단", "치료", "기초 수의학", "기타"
@@ -103,6 +106,21 @@ def select(records: List[dict]) -> List[dict]:
             chosen.extend(group[:max(take, 0)])
     rng.shuffle(chosen)  # annotation order must not reveal the tier
     return chosen
+
+
+def select_pilot(candidate_ids: List[str], n: int = PILOT_SIZE, seed: int = PILOT_SEED) -> List[str]:
+    """Uniform random sample of candidates (not stratified by screening tier)."""
+    return random.Random(seed).sample(sorted(candidate_ids), n)
+
+
+def write_pilot() -> List[str]:
+    with open(CANDIDATES) as f:
+        ids = [json.loads(line)["q_id"] for line in f if line.strip()]
+    pilot = select_pilot(ids)
+    with open(PILOT, "w") as f:
+        for q in pilot:
+            f.write(json.dumps({"q_id": q}) + "\n")
+    return pilot
 
 
 def load_raw(path: Path = RAW_EN) -> Dict[str, dict]:

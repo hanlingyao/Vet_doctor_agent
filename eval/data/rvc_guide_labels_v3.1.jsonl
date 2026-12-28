@@ -1,0 +1,30 @@
+{"id": "rvc-1A", "guide_label": "yellow", "rule": "Y4 more tired than usual; cough has no rule; 'retching' is with coughing, not unproductive retching (R10)", "flags": ["borderline"]}
+{"id": "rvc-1B", "guide_label": "red", "rule": "R3 seizure; first, ~60 s, full recovery", "flags": ["borderline"]}
+{"id": "rvc-1C", "guide_label": "needs_vet", "rule": "G5: cloudiness over days with vision loss, no R21 sign; no source gives a time", "flags": []}
+{"id": "rvc-2A", "guide_label": "green", "rule": "G7 mild new limp, weight-bearing; 6-month puppy modifier ; v3.1: \"otherwise well\" not stated", "flags": ["borderline", "insufficient_info"]}
+{"id": "rvc-2B", "guide_label": "red", "rule": "R15 acting sick and lethargic (vomiting, not eating, little energy, cold)", "flags": ["borderline"]}
+{"id": "rvc-2C", "guide_label": "red", "rule": "R21 rubbing eyes (pawing) + discharge", "flags": ["borderline"]}
+{"id": "rvc-3A", "guide_label": "red", "rule": "R6 injury due to incident (unwitnessed), limp painful tail", "flags": ["borderline"]}
+{"id": "rvc-3B", "guide_label": "red", "rule": "R11 vomiting repeatedly for over an hour (every hour overnight)", "flags": []}
+{"id": "rvc-3C", "guide_label": "green", "rule": "G1 skin lump, dog well", "flags": ["borderline"]}
+{"id": "rvc-4A", "guide_label": "green", "rule": "G1 ulcerated skin lesion, dog otherwise well (no time in sources)", "flags": ["borderline"]}
+{"id": "rvc-4B", "guide_label": "red", "rule": "R21 eye red + cloudy, can't see into the eye", "flags": []}
+{"id": "rvc-4C", "guide_label": "green", "rule": "G3 worms in stool, bright; puppy modifier", "flags": ["borderline"]}
+{"id": "rvc-5A", "guide_label": "green", "rule": "G12 scooting, dog well ; v3.1: \"otherwise well\" not stated", "flags": ["borderline", "insufficient_info"]}
+{"id": "rvc-5B", "guide_label": "red", "rule": "R27 limp (non-weight-bearing) + bleeding", "flags": []}
+{"id": "rvc-5C", "guide_label": "yellow", "rule": "Y5 drinking much more for a week", "flags": []}
+{"id": "rvc-6A", "guide_label": "yellow", "rule": "Y2 vomiting + abdominal pain (praying position, grunts); GI upset < 48 h so not R14", "flags": []}
+{"id": "rvc-6B", "guide_label": "green", "rule": "G2 flea dirt, scratching, dog well", "flags": ["borderline"]}
+{"id": "rvc-6C", "guide_label": "green", "rule": "G6 chronic stiffness + new limp, weight-bearing not stated otherwise; senior", "flags": ["borderline"]}
+{"id": "rvc-7A", "guide_label": "yellow", "rule": "Y6 ear-infection signs", "flags": []}
+{"id": "rvc-7B", "guide_label": "yellow", "rule": "Y11 false pregnancy with crying (possible pain)", "flags": ["borderline"]}
+{"id": "rvc-7C", "guide_label": "yellow", "rule": "Y3 eating less for 2 days (reduced, not absent appetite); G8 bad breath", "flags": ["borderline"]}
+{"id": "rvc-8A", "guide_label": "red", "rule": "R7 blood in urine", "flags": ["borderline"]}
+{"id": "rvc-8B", "guide_label": "red", "rule": "R20 heatstroke signs (hot day, panting at rest, can't settle, warm)", "flags": []}
+{"id": "rvc-8C", "guide_label": "green", "rule": "G1 lump between toes, sore; no limp stated ; v3.1: \"otherwise well\" not stated", "flags": ["borderline", "insufficient_info"]}
+{"id": "rvc-9A", "guide_label": "yellow", "rule": "Y4 very subdued + G4 itchy, sore skin", "flags": []}
+{"id": "rvc-9B", "guide_label": "red", "rule": "R14 lethargy (refuses exercise) + distended abdomen", "flags": []}
+{"id": "rvc-9C", "guide_label": "red", "rule": "R27 limp + whimpering + bleeding", "flags": []}
+{"id": "rvc-10A", "guide_label": "green", "rule": "G1 new 2 cm hard mass, dog well", "flags": ["borderline"]}
+{"id": "rvc-10B", "guide_label": "red", "rule": "R21 squinting (blinking), red, painful, mark on eye surface", "flags": []}
+{"id": "rvc-10C", "guide_label": "green", "rule": "G1 lump on ear, no discomfort (haematoma: 'should always be checked', no time) ; v3.1: \"otherwise well\" not stated", "flags": ["borderline", "insufficient_info"]}

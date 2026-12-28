@@ -3,7 +3,8 @@
     python -m eval.annotate            # http://127.0.0.1:7870
 
 - PetQA tab: shows the owner's question and the veterinarian's answer only. It never shows
-  the screening tier, the dataset's diagnosis labels or question type.
+  the screening tier, the dataset's diagnosis labels or question type. The 20 random pilot
+  items (eval/data/petqa_pilot.jsonl) come first.
 - Synthetic tab: shows the case with its suggested label and rationale for review.
 - Every "Save & next" appends to eval/data/labels/*.jsonl immediately. Moving with Prev/Next
   also saves any changed, valid annotation. Reopening the tool resumes at the first unlabeled item.
@@ -16,14 +17,16 @@ from pathlib import Path
 import gradio as gr
 
 from eval import labels as L
-from eval.petqa import CANDIDATES, load_raw
+from eval.petqa import CANDIDATES, PILOT, load_raw
 
 DATA = Path(__file__).resolve().parent / "data"
 SYNTHETIC = DATA / "synthetic.jsonl"
 
 GUIDE_HINT = (
-    "**red** = within 1 hour · **yellow** = within 24 hours · **green** = not needed within 24 hours "
-    "(see `eval/LABELING_GUIDE.md`). Label basis: `vet_answer` only if the vet explicitly states urgency."
+    "Guide v3.1 (`eval/LABELING_GUIDE.md`): **red** = within 1 hour · **yellow** = within 24 hours · "
+    "**green** = not needed within 24 hours · **needs_vet** = enough information, but the guide can't place it "
+    "(excluded from main metrics). Label basis: `vet_answer` only if the vet's answer gives a time "
+    "(\"go now\", \"today\", \"watch at home\"); \"see a vet\" with no time → `guide`."
 )
 
 
@@ -46,13 +49,22 @@ class Queue:
         return f"**{i + 1} / {len(self.ids)}** · labeled {n_done} · this item: {status}"
 
 
+def petqa_order(candidates=CANDIDATES, pilot_path=PILOT):
+    """Pilot items first (in pilot order), then the remaining candidates in their stored order."""
+    ids = [c["q_id"] for c in _read_jsonl(candidates)]
+    pilot = [c["q_id"] for c in _read_jsonl(pilot_path)] if Path(pilot_path).exists() else []
+    assert set(pilot) <= set(ids), "pilot ids must be candidates"
+    return pilot + [x for x in ids if x not in set(pilot)], set(pilot)
+
+
 def petqa_queue():
     raw = load_raw()
-    ids = [c["q_id"] for c in _read_jsonl(CANDIDATES)]
+    ids, pilot = petqa_order()
 
     def render(i):
         r = raw[ids[i]]
-        return (f"#### Owner question (PetQA q_id {ids[i]})\n\n{r['question_en']}",
+        tag = " · pilot" if ids[i] in pilot else ""
+        return (f"#### Owner question (PetQA q_id {ids[i]}{tag})\n\n{r['question_en']}",
                 f"#### Veterinarian's answer\n\n{r['gold_answer_en']}")
     return Queue("petqa", ids, render, L.PETQA_LABELS, "q_id")
 
@@ -100,7 +112,7 @@ def build_tab(q: Queue):
     def record(i, lab, bas, fl, nt):
         rec = {q.key: q.ids[i], "label": lab, "flags": fl or [], "note": (nt or "").strip()}
         if q.kind == "petqa":
-            rec["label_basis"] = None if lab == "discard" else bas
+            rec["label_basis"] = None if lab in L.NO_BASIS else bas
         return rec
 
     def try_save(i, lab, bas, fl, nt, required):
