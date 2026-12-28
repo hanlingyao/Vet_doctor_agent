@@ -1,4 +1,4 @@
- # agent/triage.py
+# modules/triage.py
 import json
 import re
 from typing import Dict, Any, Tuple, Optional
@@ -102,8 +102,10 @@ def build_query(case_summary: Dict[str, Any]) -> str:
     red = ", ".join(case_summary.get("notable_red_flags_seen", [])[:5])
     return f"abnormal signs: {signs}; red flags: {red}".strip()
 
+DEFAULT_TRIAGE_MODEL = "llama-3.3-70b-versatile"
+
 def groq_triage(case_summary: Dict[str, Any], audio_text: str, retriever, groq_client,
-               model="llama-3.3-70b-versatile", k=4):
+               model=DEFAULT_TRIAGE_MODEL):
     query = build_query(case_summary)
     hits = retriever.invoke(query)
 
@@ -150,7 +152,7 @@ EVIDENCE (retrieved):
 
 def repair_with_groq(bad_output: str, case_summary: Dict[str, Any], audio_text: str,
                      groq_client, evidence: Optional[str] = None,
-                     model="llama-3.3-70b-versatile"):
+                     model=DEFAULT_TRIAGE_MODEL):
     fix_prompt = f"""Fix the JSON to match the schema EXACTLY. Return JSON ONLY.
 No diagnosis. No medication names/dosing.
 Use ONLY CASE + EVIDENCE.
@@ -183,8 +185,8 @@ triage must be one of green/yellow/red.
     return parse_json_loose(raw)
 
 def safe_triage(case_summary: Dict[str, Any], audio_text: str, retriever, groq_client,
-               max_repairs=1, verbose=True):
-    triage_obj, debug = groq_triage(case_summary, audio_text, retriever, groq_client)
+               max_repairs=1, verbose=True, model=DEFAULT_TRIAGE_MODEL):
+    triage_obj, debug = groq_triage(case_summary, audio_text, retriever, groq_client, model=model)
     rep_ok, rep_msg = validate_triage(triage_obj)
     banned = safety_check(json.dumps(triage_obj, ensure_ascii=False))
 
@@ -193,17 +195,24 @@ def safe_triage(case_summary: Dict[str, Any], audio_text: str, retriever, groq_c
         repairs += 1
         if verbose:
             print(f"Repairing output (attempt {repairs}/{max_repairs})...")
+        # Feed back the most recent attempt, not the original output, so
+        # successive repairs build on each other.
+        last_output = debug["raw"] if repairs == 1 else json.dumps(triage_obj, ensure_ascii=False)
         triage_obj = repair_with_groq(
-            bad_output=debug["raw"],
+            bad_output=last_output,
             case_summary=case_summary,
             audio_text=audio_text,
             groq_client=groq_client,
-            evidence=debug.get("evidence")
+            evidence=debug.get("evidence"),
+            model=model,
         )
+        if isinstance(triage_obj, dict) and not triage_obj.get("citations"):
+            triage_obj["citations"] = list(dict.fromkeys(debug.get("sources", [])))
         rep_ok, rep_msg = validate_triage(triage_obj)
         banned = safety_check(json.dumps(triage_obj, ensure_ascii=False))
 
     if (not rep_ok) or banned:
         raise RuntimeError(f"Unsafe triage output. schema_ok={rep_ok} msg={rep_msg} banned={banned}")
 
+    debug["repairs"] = repairs
     return triage_obj, debug

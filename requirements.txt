@@ -1,0 +1,15 @@
+# Runtime dependencies for the app and index builder.
+# System requirement: ffmpeg (used by Whisper to read audio), e.g. `brew install ffmpeg`.
+openai>=1.40
+groq>=0.9
+langchain-community>=0.2
+langchain-text-splitters>=0.2
+langchain-huggingface>=0.1
+langchain-chroma>=0.1
+chromadb>=0.5
+sentence-transformers>=2.7
+beautifulsoup4>=4.12
+openai-whisper>=20231117
+opencv-python-headless>=4.9
+gradio>=4.40
+python-dotenv>=1.0

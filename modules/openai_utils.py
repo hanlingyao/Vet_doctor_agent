@@ -1,4 +1,4 @@
- # agent/openai_utils.py
+# modules/openai_utils.py
 import base64, mimetypes, json, time
 from openai import RateLimitError, APITimeoutError, APIConnectionError, InternalServerError
 

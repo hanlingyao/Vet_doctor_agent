@@ -1,4 +1,20 @@
 .DS_Store
+
+# media / generated artifacts
 *.mp4
 *.mov
 *.avi
+frames/
+
+# vector index (rebuild with scripts/build_index.py)
+vet_db/
+
+# secrets & local state
+.env
+.gradio/
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/

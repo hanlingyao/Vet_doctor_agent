@@ -1,0 +1,4 @@
+# Lightweight set for unit tests / CI: no torch, whisper, or vector DB needed.
+openai>=1.40
+groq>=0.9
+pytest>=8

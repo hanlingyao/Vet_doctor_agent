@@ -1,4 +1,4 @@
- # agent/summarizer.py
+# modules/summarizer.py
 from typing import List, Dict, Any
 from openai import OpenAI
 from .openai_utils import img_to_data_url, call_with_retry, parse_json_loose
