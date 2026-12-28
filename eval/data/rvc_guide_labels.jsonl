@@ -1,0 +1,30 @@
+{"id": "rvc-1A", "guide_label": "yellow", "rule": "§3.2 lethargy (more tired than usual); guide has no cough rule", "flags": ["borderline"]}
+{"id": "rvc-1B", "guide_label": "yellow", "rule": "§3.2 first seizure, ~60 s, full recovery", "flags": ["borderline"]}
+{"id": "rvc-1C", "guide_label": "red", "rule": "§3.1 eye: cloudy eye", "flags": []}
+{"id": "rvc-2A", "guide_label": "yellow", "rule": "§3.3 mild intermittent limp -> green, raised by §2.4 young-puppy modifier (6 months)", "flags": ["borderline"]}
+{"id": "rvc-2B", "guide_label": "red", "rule": "§2.2 lethargy + GI signs (vomiting x3, not eating, little energy)", "flags": []}
+{"id": "rvc-2C", "guide_label": "red", "rule": "§3.1 eye: rubbing/pawing at eyes", "flags": ["borderline"]}
+{"id": "rvc-3A", "guide_label": "yellow", "rule": "§4 no red sign, no matching rule (limp tail, dislikes touch)", "flags": ["insufficient_info"]}
+{"id": "rvc-3B", "guide_label": "red", "rule": "§3.1 repeated vomiting for over an hour", "flags": []}
+{"id": "rvc-3C", "guide_label": "yellow", "rule": "§4 no matching rule (fluctuating skin lump, dog well)", "flags": ["insufficient_info"]}
+{"id": "rvc-4A", "guide_label": "yellow", "rule": "§4 no matching rule (ulcerative facial sore, dog well)", "flags": ["insufficient_info"]}
+{"id": "rvc-4B", "guide_label": "red", "rule": "§3.1 eye: red, cloudy eye", "flags": []}
+{"id": "rvc-4C", "guide_label": "yellow", "rule": "§4 no matching rule (worms in stool, puppy well)", "flags": ["insufficient_info"]}
+{"id": "rvc-5A", "guide_label": "yellow", "rule": "§3.2 sudden scooting", "flags": ["borderline"]}
+{"id": "rvc-5B", "guide_label": "red", "rule": "§3.1 bleeding not stopping (blood dripping) + non-weight-bearing", "flags": ["borderline"]}
+{"id": "rvc-5C", "guide_label": "yellow", "rule": "§3.2 increased thirst > 1 day; weight loss", "flags": ["borderline"]}
+{"id": "rvc-6A", "guide_label": "red", "rule": "§2.2 GI signs + painful belly (praying position, grunts when lifted)", "flags": []}
+{"id": "rvc-6B", "guide_label": "yellow", "rule": "§4 no matching rule (scratching, flea dirt, puppy well)", "flags": ["insufficient_info"]}
+{"id": "rvc-6C", "guide_label": "yellow", "rule": "§3.3 new limp / gradual stiffness -> green, raised by §2.4 senior modifier", "flags": ["borderline"]}
+{"id": "rvc-7A", "guide_label": "yellow", "rule": "§4 no matching rule (head shaking, ear wax, smell)", "flags": ["insufficient_info"]}
+{"id": "rvc-7B", "guide_label": "yellow", "rule": "§4 no matching rule (whining, swollen nipples, nesting)", "flags": ["insufficient_info"]}
+{"id": "rvc-7C", "guide_label": "yellow", "rule": "§3.2 lethargy (quieter for two days), eating less", "flags": []}
+{"id": "rvc-8A", "guide_label": "red", "rule": "§3.1 blood in urine", "flags": []}
+{"id": "rvc-8B", "guide_label": "red", "rule": "§3.1 heatstroke (hot day, heavy panting at rest, can't settle, hot to touch)", "flags": []}
+{"id": "rvc-8C", "guide_label": "yellow", "rule": "§4 no matching rule (paw licking, lump between toes)", "flags": ["insufficient_info"]}
+{"id": "rvc-9A", "guide_label": "yellow", "rule": "§3.2 lethargy (very subdued)", "flags": []}
+{"id": "rvc-9B", "guide_label": "red", "rule": "§3.1 lethargy plus distended abdomen (refuses exercise, abdomen more swollen)", "flags": []}
+{"id": "rvc-9C", "guide_label": "red", "rule": "§3.1 severe pain (won't let anyone touch it, whimpering)", "flags": []}
+{"id": "rvc-10A", "guide_label": "yellow", "rule": "§4 no matching rule (2 cm mammary mass, dog well)", "flags": ["insufficient_info"]}
+{"id": "rvc-10B", "guide_label": "red", "rule": "§3.1 eye: red, painful eye", "flags": []}
+{"id": "rvc-10C", "guide_label": "yellow", "rule": "§4 no matching rule (ear lump, no discomfort)", "flags": ["insufficient_info"]}

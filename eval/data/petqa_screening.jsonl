@@ -1,0 +1,150 @@
+{"q_id": "6563", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "7554", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "10313", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["mild", "minor_topic"]}
+{"q_id": "7770", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["otherwise_well", "minor_topic"]}
+{"q_id": "4683", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "8334", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "1527", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin"]}
+{"q_id": "1529", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["swallowed_object"]}
+{"q_id": "4730", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "2933", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["vomit_repeat"]}
+{"q_id": "8372", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "857", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "10722", "pool": "diagnosis", "screen_tier": "other", "matched": ["mild"]}
+{"q_id": "8136", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "7508", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["collapse"]}
+{"q_id": "4734", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["seizure", "collapse"]}
+{"q_id": "4562", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "10523", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "8013", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin"]}
+{"q_id": "4452", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding", "breathing"]}
+{"q_id": "2108", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "10375", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin", "bleeding"]}
+{"q_id": "8925", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "5304", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["seizure"]}
+{"q_id": "10068", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin"]}
+{"q_id": "3193", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "9823", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "9411", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "1939", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin"]}
+{"q_id": "5432", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "285", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["trauma"]}
+{"q_id": "10935", "pool": "treatment", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "2623", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "9926", "pool": "diagnosis", "screen_tier": "other", "matched": ["otherwise_well"]}
+{"q_id": "1504", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin"]}
+{"q_id": "3234", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding", "bloat"]}
+{"q_id": "8615", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bloat"]}
+{"q_id": "6850", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["once", "otherwise_well"]}
+{"q_id": "2510", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "5807", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "7194", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["eye_acute"]}
+{"q_id": "6260", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["mild", "minor_topic"]}
+{"q_id": "4936", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["once", "minor_topic"]}
+{"q_id": "1159", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "1634", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin"]}
+{"q_id": "1184", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "1250", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["swallowed_object"]}
+{"q_id": "4691", "pool": "diagnosis", "screen_tier": "other", "matched": ["otherwise_well"]}
+{"q_id": "3078", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "4579", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "7244", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["seizure", "collapse"]}
+{"q_id": "8004", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["mild", "benign_behaviour"]}
+{"q_id": "5912", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "4248", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["otherwise_well", "minor_topic"]}
+{"q_id": "4999", "pool": "diagnosis", "screen_tier": "other", "matched": ["mild", "minor_topic"]}
+{"q_id": "7873", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "9827", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "5604", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "1218", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["seizure", "trauma"]}
+{"q_id": "1568", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin"]}
+{"q_id": "2955", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "487", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "9539", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "6543", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["seizure", "collapse"]}
+{"q_id": "3076", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["seizure", "breathing", "eye_acute"]}
+{"q_id": "4527", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "9714", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["collapse"]}
+{"q_id": "6422", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "4173", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "10133", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "2005", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin"]}
+{"q_id": "371", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "7693", "pool": "diagnosis", "screen_tier": "other", "matched": ["otherwise_well"]}
+{"q_id": "5714", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "5607", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "6208", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["mild", "minor_topic"]}
+{"q_id": "1474", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "2019", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "2405", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["urinary"]}
+{"q_id": "8150", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["benign_behaviour"]}
+{"q_id": "6635", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "7721", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "9115", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["mild", "otherwise_well"]}
+{"q_id": "107", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["benign_behaviour"]}
+{"q_id": "3727", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "8083", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "461", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["seizure", "bleeding"]}
+{"q_id": "10152", "pool": "diagnosis", "screen_tier": "other", "matched": ["benign_behaviour"]}
+{"q_id": "968", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["vomit_repeat"]}
+{"q_id": "11095", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["swallowed_object"]}
+{"q_id": "7912", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "448", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["vomit_repeat"]}
+{"q_id": "9179", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["benign_behaviour"]}
+{"q_id": "703", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "4490", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["swallowed_object", "vomit_repeat"]}
+{"q_id": "1923", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "5174", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "10234", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "5150", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["swallowed_object"]}
+{"q_id": "6188", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "2612", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "5971", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin"]}
+{"q_id": "4585", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["vomit_repeat"]}
+{"q_id": "6142", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "1565", "pool": "treatment", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "8518", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "3148", "pool": "diagnosis", "screen_tier": "other", "matched": ["mild", "otherwise_well"]}
+{"q_id": "3489", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["mild", "minor_topic"]}
+{"q_id": "9461", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "9182", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "8965", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "513", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "2216", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin"]}
+{"q_id": "7334", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "8917", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "374", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["benign_behaviour"]}
+{"q_id": "5977", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "10603", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["trauma"]}
+{"q_id": "9103", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin"]}
+{"q_id": "9628", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "6478", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["swallowed_object"]}
+{"q_id": "9508", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["breathing"]}
+{"q_id": "7672", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "578", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "3294", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "6434", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "5523", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["trauma"]}
+{"q_id": "6162", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["breathing"]}
+{"q_id": "7820", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "10392", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "5727", "pool": "diagnosis", "screen_tier": "other", "matched": ["mild"]}
+{"q_id": "2076", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin"]}
+{"q_id": "6734", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "4592", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "5769", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "1682", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "5967", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "5729", "pool": "diagnosis", "screen_tier": "other", "matched": ["mild"]}
+{"q_id": "7028", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "9251", "pool": "diagnosis", "screen_tier": "suspected_green", "matched": ["minor_topic"]}
+{"q_id": "3753", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "7611", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["eye_acute"]}
+{"q_id": "3099", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["trauma"]}
+{"q_id": "2466", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["toxin"]}
+{"q_id": "9452", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["vomit_repeat"]}
+{"q_id": "3212", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "10361", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
+{"q_id": "597", "pool": "diagnosis", "screen_tier": "other", "matched": []}
+{"q_id": "5821", "pool": "diagnosis", "screen_tier": "other", "matched": ["mild"]}
+{"q_id": "5431", "pool": "diagnosis", "screen_tier": "suspected_red", "matched": ["bleeding"]}
