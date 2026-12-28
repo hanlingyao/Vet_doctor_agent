@@ -99,6 +99,11 @@ evaluation_mcq.ipynb    evaluation notebook
 vet_doctor.ipynb        Colab launcher
 ```
 
+## Evaluation data & licenses
+
+- **RVC vignettes** — Farrow M, O'Neill DG, Packer RMA (2026). *To see or not to see the vet: A vignette-based study of decision-making by UK dog owners regarding seeking veterinary care for commonly presenting conditions.* PLoS ONE 21(1): e0339723. [doi:10.1371/journal.pone.0339723](https://doi.org/10.1371/journal.pone.0339723). Dataset: [doi:10.6084/m9.figshare.30884855](https://doi.org/10.6084/m9.figshare.30884855). Article published under the Creative Commons Attribution License (CC BY). The figshare dataset record lists no license, so the raw files are not committed; `eval/download_data.py` fetches them. **The per-vignette vet time frame (`vet_timeframe_derived`) is not published by the authors**: it is derived from each owner response's comparison with the vets' consensus (the option scored "Same urgency assessment"), with a consistency check that all 30 vignettes pass — see `eval/rvc.py` and `eval/LABELING_GUIDE.md` §6.
+- **PetQA** — Kim et al. (2026), *PetQA: Benchmarking Veterinary Knowledge and Clinical Reasoning*, EMNLP 2026 ([paper](https://aclanthology.org/2026.emnlp-main.2522/), [dataset](https://huggingface.co/datasets/humane-lab/PetQA)). Licensed CC BY-NC-ND 4.0, so **no PetQA text is stored in this repository** — only sample IDs, our own labels, and a download script.
+
 ## Disclaimer
 
 For informational and educational use only. Not a substitute for professional veterinary care.

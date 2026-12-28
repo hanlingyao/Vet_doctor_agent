@@ -18,3 +18,10 @@ __pycache__/
 *.pyc
 .venv/
 .pytest_cache/
+
+# third-party eval data: downloaded locally, never committed
+# PetQA is CC BY-NC-ND 4.0 — neither original nor modified text may be redistributed
+eval/data/raw/
+
+# generated from third-party raw data (rebuild with eval scripts)
+eval/data/generated/
